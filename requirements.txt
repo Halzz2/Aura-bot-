@@ -1,0 +1,6 @@
+﻿fastapi
+uvicorn
+PyJWT
+google-genai
+pydantic
+psycopg[binary]

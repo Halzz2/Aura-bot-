@@ -269,6 +269,38 @@ def recibir_mensaje(
             for elemento in historial_guardado
         ]
 
+        # =====================================
+        # GUARDAR RECUERDOS DEL USUARIO
+        # =====================================
+
+        texto = mensaje.texto.strip()
+
+        prefijos_recuerdo = (
+            "recuerda que ",
+            "recuerda: ",
+            "acuérdate de que ",
+            "acuérdate que "
+        )
+
+        for prefijo in prefijos_recuerdo:
+
+            if texto.casefold().startswith(prefijo):
+
+                contenido = texto[len(prefijo):].strip()
+                contenido = contenido.strip(" .,;:!?¿¡")
+
+                if contenido:
+                    memoria_web.guardar_recuerdo(
+                        usuario_id,
+                        contenido
+                    )
+
+                break
+
+        # =====================================
+        # RECUPERAR RECUERDOS DEL USUARIO
+        # =====================================
+
         recuerdos = memoria_web.obtener_recuerdos(usuario_id)
 
         respuesta = preguntar_ia(
